@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Styling & JavaScript - Example 2</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f9fc;
+      color: #333;
+    }
+    header {
+      background: #829eb9;
+      color : black;
+      text-align : center;
+      padding : 20px;
+      font-size : 1.8rem;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px;
+    }
+    .card {
+      flex: 1 1 45%;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    @media (max-width: 768px) {
+      .card {
+        flex: 1 1 100%;
+      }
+      header {
+        font-size: 1.3rem;
+      }
+    }
+
+    /* ===== Carousel ===== */
+    .carousel {
+      position: relative;
+    }
+    .carousel img {
+      width: 100%;
+      border-radius: 10px;
+      display: none;
+    }
+    .carousel img.active {
+      display: block;
+    }
+    .carousel button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.6);
+      color: white;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+    }
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    /* ===== Quiz ===== */
+    .quiz-question {
+      margin: 15px 0;
+      font-weight: bold;
+    }
+    button.option {
+      display: block;
+      width: 100%;
+      margin: 5px 0;
+      padding: 10px;
+      background: #2980b9;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button.option:hover {
+      background: #1c5986;
+    }
+
+    /* ===== API Weather ===== */
+    #weather {
+      font-size: 1.1rem;
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 5px;
+      background: #e8f4ff;
+    }
+  </style>
+</head>
+<body>
+  <header>🌍 Advanced Styling & JS Project </header>
+
+  <div class="container">
+    <!-- Carousel Section -->
+    <div class="card">
+      <h2>Image Carousel</h2>
+      <div class="carousel">
+        <img src="https://picsum.photos/500/300?1" class="slide active">
+        <img src="https://picsum.photos/500/300?2" class="slide">
+        <img src="https://picsum.photos/500/300?3" class="slide">
+        <button class="prev" onclick="changeSlide(-1)">❮</button>
+        <button class="next" onclick="changeSlide(1)">❯</button>
+      </div>
+    </div>
+
+    <!-- Quiz Section -->
+    <div class="card">
+      <h2>Interactive Quiz</h2>
+      <div class="quiz">
+        <p class="quiz-question">Q1: Which language is used for web styling?</p>
+        <button class="option" onclick="checkAnswer(this,'correct')">CSS</button>
+        <button class="option" onclick="checkAnswer(this,'wrong')">Python</button>
+        <button class="option" onclick="checkAnswer(this,'wrong')">Java</button>
+
+        <p class="quiz-question">Q2: Which tag is used for JavaScript?</p>
+        <button class="option" onclick="checkAnswer(this,'wrong')">&lt;style&gt;</button>
+        <button class="option" onclick="checkAnswer(this,'correct')">&lt;script&gt;</button>
+        <button class="option" onclick="checkAnswer(this,'wrong')">&lt;js&gt;</button>
+      </div>
+      <p id="quiz-result"></p>
+    </div>
+
+    <!-- API Fetch Section -->
+    <div class="card" style="flex: 1 1 100%;">
+      <h2>Weather API Example</h2>
+      <button onclick="getWeather()">Get Weather (London)</button>
+      <div id="weather">Click to fetch weather data...</div>
+    </div>
+  </div>
+
+  <script>
+    // ===== Carousel Logic =====
+    let slideIndex = 0;
+    const slides = document.querySelectorAll(".slide");
+
+    function changeSlide(step) {
+      slides[slideIndex].classList.remove("active");
+      slideIndex = (slideIndex + step + slides.length) % slides.length;
+      slides[slideIndex].classList.add("active");
+    }
+
+    // ===== Quiz Logic =====
+    function checkAnswer(btn, status) {
+      const result = document.getElementById("quiz-result");
+      if (status === "correct") {
+        result.innerHTML = "✅ Correct!";
+        result.style.color = "green";
+      } else {
+        result.innerHTML = "❌ Wrong, try again.";
+        result.style.color = "red";
+      }
+    }
+
+    // ===== Weather API Fetch =====
+    function getWeather()  {
+      fetch("https://api.open-meteo.com/v1/forecast?latitude=51.5&longitude=-0.1&current_weather=true")
+        .then(res => res.json())
+        .then(data => {
+          const temp = data.current_weather.temperature;
+          const wind = data.current_weather.windspeed;
+          document.getElementById("weather").innerHTML =
+          Temperature ;
+         })
+          .catch(() => {
+          document.getElementById("weather").innerHTML =
+            "⚠️ Could not fetch weather data.";
+     } );
+    }
+  </script>
+</body>
+</html>
